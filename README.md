@@ -6,13 +6,19 @@
 
 - 按分类查看、搜索和收藏常用任务
 - 新建、编辑、删除任务模板和变量
+- 为每条任务设置完成标准、风险级别和执行模式
+- 高风险任务强制先复制只读检查指令；检查后由用户手动确认，再复制执行指令
 - 保存网址或本地文件/应用路径作为任务入口
 - 根据本次填写的变量生成指令
 - 一键打开目标并复制指令，或只复制指令
+- 手动计时、标记返工次数以及完成/未完成
+- 导入/导出版本化 JSON 模板，与 Windows 版交换个人工作流
 - 在本机 `~/Library/Application Support/Skydive Launchpad/commands.json` 保存配置
 - `⌘F` 搜索，`⌘N` 新建
 
 启动台不接管鼠标，也不自动启动或控制 Skydive。当前公开的 Skydive 帮助文档没有提供供第三方应用派发任务的接口，因此交接步骤保留为用户启动 Skydive 并粘贴指令。这样也避免启动台与 Skydive 同时争用键盘或鼠标。
+
+任务运行记录保存在同一应用支持目录中的 `task-runs.json`，不包含在模板导出文件中。计时和完成率反映用户手动记录的工作流数据，不是 Skydive Token 或额度统计。模板导出使用 `schemaVersion: 1`，JSON 字段采用 lower camel case，风险值为 `low` / `medium` / `high`，执行模式为 `direct` / `reviewFirst`，与 Windows 版共用。
 
 ## 在 Mac 上构建
 

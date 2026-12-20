@@ -91,11 +91,36 @@ struct CommandEditorView: View {
                 }
 
                 Section {
+                    Picker("风险级别", selection: $draft.riskLevel) {
+                        ForEach(RiskLevel.allCases) { risk in
+                            Text(risk.title).tag(risk)
+                        }
+                    }
+                    Picker("执行模式", selection: $draft.executionMode) {
+                        ForEach(ExecutionMode.allCases) { mode in
+                            Text(mode.title).tag(mode)
+                        }
+                    }
+                    Text("完成标准（Skydive 执行后用来检查结果）")
+                        .font(.subheadline.weight(.medium))
+                    TextEditor(text: $draft.completionCriteria)
+                        .frame(minHeight: 68)
+                    Text("写下怎样才算完成。高风险任务会强制先检查计划，再由你确认是否复制执行指令。")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                } header: {
+                    Text("完成标准与执行保护")
+                }
+
+                Section {
                     Toggle("加入收藏", isOn: $draft.isFavorite)
                 }
             }
             .formStyle(.grouped)
             .padding(.horizontal, 12)
+        .onChange(of: draft.riskLevel) { risk in
+            if risk == .high { draft.executionMode = .reviewFirst }
+        }
         }
         .frame(width: 700, height: 720)
         .alert("请检查指令", isPresented: Binding(
@@ -130,6 +155,7 @@ struct CommandEditorView: View {
             validationMessage = "请填写 Skydive 指令模板。"
             return
         }
+        if draft.riskLevel == .high { draft.executionMode = .reviewFirst }
 
         let keys = draft.parameters.map(\.normalizedKey)
         guard keys.allSatisfy({ !$0.isEmpty }) else {
